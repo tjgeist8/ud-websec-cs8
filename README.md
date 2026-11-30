@@ -21,6 +21,15 @@ npm start
 
 Open http://localhost:3000.
 
+The `/internal` route requires Basic authentication. Set `INTERNAL_USER` and
+`INTERNAL_PASSWORD` in the server environment to enable it; without both values,
+the route returns `503`. Use HTTPS when exposing the app outside a trusted local
+environment because Basic authentication does not encrypt credentials.
+
+Preview requests accept only HTTP(S) URLs that resolve exclusively to public
+addresses. DNS results are pinned for each request, and redirects are validated
+individually before they are followed.
+
 ## Run with Docker
 
 ```bash
